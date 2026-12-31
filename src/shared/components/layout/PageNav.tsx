@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
-import SectionsList from "./SectionsList";
-import { SECTION_NAMES } from "../data/config";
-import SectionsNav from "./SectionsNav";
+import NavDesktop from "./NavDesktop";
+import type { Section } from "../../data/config";
+import NavMobile from "./NavMobile";
 
-export default function Sections({ sidebar }: { sidebar: boolean }) {
-  const [selectedSection, setSelectedSection] = useState(SECTION_NAMES[0]);
+export default function PageNav({ sidebar, sections }: { sidebar: boolean; sections: Section[] }) {
+  const [selectedSection, setSelectedSection] = useState(sections[0]?.name);
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = SECTION_NAMES.map((name) => {
+      const positions = sections.map(({ name }) => {
         const element = document.getElementById(name);
         return {
           name,
@@ -17,7 +17,7 @@ export default function Sections({ sidebar }: { sidebar: boolean }) {
         };
       });
 
-      const currentSection = sections.find((section) => {
+      const currentSection = positions.find((section) => {
         const leeway = 200;
         const scrollTop = window.pageYOffset;
         return (
@@ -33,14 +33,16 @@ export default function Sections({ sidebar }: { sidebar: boolean }) {
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [sections]);
+
+  if (sections.length === 0) return null;
 
   return (
     <>
       {sidebar ? (
-        <SectionsList selected={selectedSection} />
+        <NavDesktop sections={sections} selected={selectedSection} />
       ) : (
-        <SectionsNav selected={selectedSection} />
+        <NavMobile sections={sections} selected={selectedSection} />
       )}
     </>
   );

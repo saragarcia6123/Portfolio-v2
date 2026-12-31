@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export function SectionTag({
+export function NavLink({
   name,
   selected,
 }: {
@@ -17,7 +17,7 @@ export function SectionTag({
     >
       <h3
         className={`px-2 tracking-[.2em] text-xl flex justify-end ${
-          selected ? "text-white" : hover ? "text-white/80" : "text-white/50"
+          selected ? "text-[var(--text)]" : hover ? "text-[var(--text)]/80" : "text-[var(--text)]/50"
         } transition-colors duration-200 ease-linear`}
       >
         {name.toUpperCase()}

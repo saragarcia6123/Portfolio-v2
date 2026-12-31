@@ -1,24 +1,33 @@
+import { useLayoutEffect } from "react";
 import "./App.css";
-import Dev from "./apps/dev/Dev";
+import Cyber from "./pages/cyber/Cyber";
+import Dev from "./pages/dev/Dev";
 
-import { useEffect, useState } from "react";
-import Linktree from "./apps/Linktree.tsx/Linktree";
+import Linktree from "./pages/Linktree";
+import { applyTheme, cyber_theme, dev_theme, linktree_theme } from "./shared/theme";
+import { getSubdomain } from "./shared/utils/subdomain";
 
 export default function App() {
-  const [subdomain, setSubdomain] = useState<string | null>(null);
-  useEffect(() => {
-    const host = window.location.host;
-    const arr = host
-      .split(".")
-      .slice(0, host.includes("localhost") ? -1 : -2);
-
-    if (arr.length > 0) setSubdomain(arr[0]);
-  }, []);
+  const subdomain = getSubdomain();
 
   let content = <></>;
+  let theme = linktree_theme;
+
+  if (subdomain === "dev") theme = dev_theme;
+  else if (subdomain === "cyber") theme = cyber_theme;
+
+  useLayoutEffect(() => applyTheme(theme), [theme]);
 
   if (subdomain === null) content = <Linktree />;
   else if (subdomain === "dev") content = <Dev />;
+  else if (subdomain === "cyber") content = <Cyber />;
+  else {
+    window.location.replace(
+      `${window.location.protocol}//${window.location.hostname.replace(/^[^.]+\./, "")}${window.location.port ? `:${window.location.port}` : ""}${window.location.pathname}${window.location.search}${window.location.hash}`
+    );
+
+    return null;
+  }
 
   return (<>
     {content}

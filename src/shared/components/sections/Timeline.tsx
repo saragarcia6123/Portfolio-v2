@@ -2,7 +2,7 @@ import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 import {
   type TimelineItem,
   type TimelineProject,
-} from "../data/timeline";
+} from "../../data/timeline";
 
 export default function Timeline({ items }: { items: TimelineItem[] }) {
   return (

@@ -13,7 +13,7 @@ export const projects: Project[] = [
     description:
       "Secure full-stack custom authentication portal leveraging FastAPI and React.",
     images: getImages("devportal", 2),
-    technologies: [
+    skills: [
       "Python",
       "FastAPI",
       "Redis",
@@ -32,7 +32,7 @@ export const projects: Project[] = [
     description:
       "Weather Dashboard with AEMET API featuring ML predictions for daily temperature forecast.",
     images: getImages("meteo", 4),
-    technologies: [
+    skills: [
       "Python",
       "Streamlit",
       "FastAPI",
@@ -51,7 +51,7 @@ export const projects: Project[] = [
     description:
       "Generates a collection of diverse plots for various insights into leads and time interval analysis.",
     images: getImages("brand-plots", 6),
-    technologies: ["Python", "Streamlit", "Pandas", "Seaborn", "MatplotLib", "SciPy"],
+    skills: ["Python", "Streamlit", "Pandas", "Seaborn", "MatplotLib", "SciPy"],
     repoLink: "https://github.com/saragarcia6123/brand-data-summary-sheet",
     liveLink: "https://leads-summary-sheet.streamlit.app/",
   },
@@ -64,7 +64,7 @@ export const projects: Project[] = [
       "/project-images/audio-recorder/audio-recorder-1.gif",
       "/project-images/audio-recorder/audio-recorder-2.webp",
     ],
-    technologies: ["Kotlin", "Android", "Android Studio", "Jetpack Compose"],
+    skills: ["Kotlin", "Android", "Android Studio", "Jetpack Compose"],
     repoLink: "https://github.com/saragarcia6123/audio-recorder-visualizer",
     liveLink: null,
   },
@@ -74,7 +74,7 @@ export const projects: Project[] = [
     description:
       "Full-stack application that analyzes song lyrics and classifies them into emotionally opposite pairs.",
     images: getImages("sentiverse", 4),
-    technologies: [
+    skills: [
       "Typescript",
       "React",
       "TailwindCSS",
@@ -94,7 +94,7 @@ export type Project = {
   title: string;
   description: string;
   images: string[];
-  technologies: string[];
-  repoLink: string;
+  skills: string[];
+  repoLink: string | null;
   liveLink: string | null;
 };

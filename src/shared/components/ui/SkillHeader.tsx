@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export function TechHeader({
+export function SkillHeader({
   name,
   selected,
   onClick,

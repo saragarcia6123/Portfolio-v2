@@ -1,4 +1,4 @@
-import type { TypeSocialLink } from "../data/socials";
+import type { TypeSocialLink } from "../../data/socials";
 
 export default function SocialBadge({ social }: { social: TypeSocialLink; }) {
   return (

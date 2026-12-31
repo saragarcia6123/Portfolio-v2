@@ -1,32 +1,32 @@
 import { useRef, useState } from "react";
-import { technologies, TechSectionEnum, type TechType } from "../data/tech";
-import { TechList } from "./TechList";
+import type { Skill } from "../../data/skills";
+import { SkillList } from "../ui/SkillList";
 
-export default function TechCard() {
-  const [selected, setSelected] = useState<TechSectionEnum[]>([]);
+export default function SkillsCard({ title, skills }: { title: string; skills: Skill[] }) {
+  const [selected, setSelected] = useState<string[]>([]);
   const [all, setAll] = useState<boolean>(false);
   const toggleRef = useRef<HTMLParagraphElement>(null);
   const toggleText = ["more...", "less..."];
 
-  function filteredTechs(): TechType[] {
+  function filteredSkills(): Skill[] {
     if (selected.length === 0) {
       if (all) {
-        return technologies;
+        return skills;
       }
-      return technologies.filter((tech: TechType) => tech.main);
+      return skills.filter((skill: Skill) => skill.main);
     }
 
-    const techs: TechType[] = [];
+    const matches: Skill[] = [];
 
-    selected.forEach((section: TechSectionEnum) => {
-      technologies.forEach((tech: TechType) => {
-        if (tech.groups.includes(section)) {
-          techs.push(tech);
+    selected.forEach((group: string) => {
+      skills.forEach((skill: Skill) => {
+        if (skill.groups.includes(group)) {
+          matches.push(skill);
         }
       });
     });
 
-    return [...new Set(techs)];
+    return [...new Set(matches)];
   }
 
   function toggleAll() {
@@ -39,10 +39,10 @@ export default function TechCard() {
   return (
     <div className="card-section">
       <h3 className="text-xl tracking-widest text-center uppercase">
-        Tech Stack
+        {title}
       </h3>
       <div className="p-4">
-        <TechList techsFiltered={filteredTechs()} />
+        <SkillList skills={filteredSkills()} />
         {selected.length === 0 ? (
           <p
             ref={toggleRef}
