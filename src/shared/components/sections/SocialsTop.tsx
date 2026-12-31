@@ -1,30 +1,17 @@
 import { useRef, useState, type RefObject } from "react";
 import { FaEnvelope, FaEnvelopeOpen } from "react-icons/fa";
-import { email, top_socials, type TypeSocialLink } from "../data/socials";
+import { email, type TypeSocialLink } from "../../data/socials";
+import SocialBadge from "../ui/SocialBadge";
 
-export default function SocialsTop() {
+export default function SocialsTop({ socials }: { socials: TypeSocialLink[] }) {
   return (
     <div className="w-full md: mt-4">
       <p className="text-center mb-4 md:mb-2">Let's connect.</p>
       <div className="flex flex-col w-full gap-4 items-center">
-        {top_socials.map((social: TypeSocialLink) => SocialBadge({ social }))}
+        {socials.map((social: TypeSocialLink) => SocialBadge({ social }))}
         <HighlightBadge text={"Email"} href={`mailto:${email}`} />
       </div>
     </div>
-  );
-}
-
-function SocialBadge({ social }: { social: TypeSocialLink }) {
-  return (
-    <a
-      key={`social-link-${social.name}`}
-      target="_blank"
-      href={social.url}
-      className="badge social-badge md:px-0 md:tracking-[.15em] hover:bg-white/10 border-2"
-    >
-      <social.icon className="badge-icon" aria-label={`${social.name} Icon`} />
-      <h4 className="social-name">{social.name}</h4>
-    </a>
   );
 }
 

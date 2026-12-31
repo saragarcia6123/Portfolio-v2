@@ -2,7 +2,7 @@ import type { IconType } from "react-icons";
 import { FaBriefcase, FaHome } from "react-icons/fa";
 import { FaTimeline } from "react-icons/fa6";
 
-export const SECTIONS: Section[] = [
+export const dev_sections: Section[] = [
   {
     name: "about",
     icon: FaHome,
@@ -21,5 +21,3 @@ export type Section = {
   name: string;
   icon: IconType;
 };
-
-export const SECTION_NAMES = SECTIONS.map((section: Section) => section.name);

@@ -1,0 +1,45 @@
+Education
+Computer Science BSc (Hons), Lancaster University
+2025 – 2028 (Present) | Lancaster, UK
+
+Software Development | Data Structures & Algorithms | Low-level Systems | Ethics & Data Privacy Laws
+
+Secure Data & Systems | Networks & Systems | Applied Security Methods | Operating Systems | Internet Applications
+Data Science & Machine Learning Bootcamp, HACK A BOSS
+10/2024 – 03/2025 | Galicia, Spain
+•Designed automated pipeline processing 20+ years of data in <24 hours with rotating API keys
+•Managed PostgreSQL database with Row-Level Security and custom access policies
+•Developed live weather dashboard with real-time interactive charts and maps
+Experience
+Lancaster University
+Security Researcher
+10/2026 – 01/2027 | Lancaster, UK
+•Researching the attack surface of UK industrial control systems, using Shodan to identify and classify exposed IPs.
+•Building Python and MongoDB tooling to enrich results and filter out tagged and suspected honeypots.
+•Profiling exposed devices by vendor, model and firmware, and linking them to sectors using banner data and public records.
+Undergraduate Teaching Assistant
+10/2026 – 12/2026 | Lancaster, UK
+•Supporting 1st year Computer Science students in weekly lab sessions.
+•Providing 1-on-1 support with curriculum content including Linux, C and general IT support.
+ML Researcher
+07/2026 – 09/2026 | Lancaster, UK
+•Researched machine learning methods using Python for real-time video analysis to detect and filter unwanted content, contributing to the development of a software demonstrator for the BBC.
+•Produced a research report evaluating results from multiple Computer Vision models.
+Software Developer
+11/2025 – 04/2026 | Lancaster, UK
+•Delivered 80+ bug fixes and features through Azure, praised for clarity in pull requests.
+•Integrated multi-platform accessibility enhancements ensuring ease of use for disabled users.
+•Identified and documented bugs and feature gaps, creating tickets prioritised by severity.
+•Maintained code quality via reusable hooks, design patterns and reduction of code duplication.
+Software Developer Intern, Balidea
+02/2024 – 04/2024 | Galicia, Spain
+•Developed a production-ready Android application for elderly users using Jetpack Compose.
+•Leveraged Kotlin’s asynchronous coroutines for a real-time audio visualisation system
+•Built an internal chatbot testing platform supporting multiple configurable endpoints
+Projects
+DevPortal, Secure Login Portal
+04/2025 – 05/2025
+•Built a user authentication API supporting registration, email verification, and 2FA login via one-time JWT links
+•Enforced secure session handling via HTTP-only cookies, SameSite protections, and token expiry
+•Applied password hashing and input validation across frontend and backend layers
+•Containerised all services using Docker Compose, orchestrating frontend, backend, PostgreSQL, and Redis

@@ -1,8 +1,7 @@
 import { FaLocationDot } from "react-icons/fa6";
 import ProfilePicture from "/pfp.webp";
-import SocialsTop from "./SocialsTop";
 
-export default function InfoCard() {
+export default function InfoCard({ tagline, location }: { tagline: string, location: string }) {
   return (
     <div className="box-border flex flex-col md:flex-row gap-8 justify-center md:pl-8 mb-2 md:mt-12 mt-24">
       <div className="flex md:flex-row flex-col items-center gap-10 justify-center">
@@ -16,21 +15,15 @@ export default function InfoCard() {
         <div className="flex flex-col md:h-full justify-center text-center md:text-start">
           <h3 className="text-3xl mb-1 tracking-widest">SARA GARCIA</h3>
           <p className="text-xl uppercase tracking-wider">
-            Software Engineer &
-          </p>
-          <p className="text-xl uppercase tracking-wider">
-            Computer Science Student
+            {tagline}
           </p>
           <div className="flex gap-4 mt-1 text-base justify-center md:justify-start">
             <div className="flex items-center gap-2 tracking-wide">
               <FaLocationDot className="size-4 opacity-90" />
-              <p>Lancaster, UK</p>
+              <p>{location}</p>
             </div>
           </div>
         </div>
-      </div>
-      <div className="md:hidden mb-8">
-        <SocialsTop />
       </div>
     </div>
   );
